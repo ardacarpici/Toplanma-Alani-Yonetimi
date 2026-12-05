@@ -1,0 +1,79 @@
+digraph ER {
+  graph [rankdir=LR, fontname="DejaVu Sans", nodesep=0.5, ranksep=1.1, bgcolor="white", label="Toplanma Alanı Yönetim Sistemi - ER Diyagramı", labelloc=t, fontsize=18];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10, color="#555555", arrowhead=none];
+
+  alan [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#1f4e79"><font color="white"><b>toplanma_alani</b></font></td></tr>
+   <tr><td align="left" port="id"><b>PK</b> id : INTEGER</td></tr>
+   <tr><td align="left">ad : TEXT (UNIQUE)</td></tr>
+   <tr><td align="left">ilce : TEXT</td></tr>
+   <tr><td align="left">kapasite : INTEGER</td></tr>
+   <tr><td align="left">enlem : REAL</td></tr>
+   <tr><td align="left">boylam : REAL</td></tr></table>>];
+
+  afetzede [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#2e75b6"><font color="white"><b>afetzede</b></font></td></tr>
+   <tr><td align="left"><b>PK</b> tc_kimlik_no : TEXT</td></tr>
+   <tr><td align="left">ad : TEXT</td></tr>
+   <tr><td align="left">soyad : TEXT</td></tr>
+   <tr><td align="left">yas : INTEGER</td></tr>
+   <tr><td align="left">telefon : TEXT</td></tr>
+   <tr><td align="left">durum : TEXT</td></tr>
+   <tr><td align="left">kayit_zamani : TEXT</td></tr>
+   <tr><td align="left" port="fk"><b>FK</b> alan_id : INTEGER</td></tr></table>>];
+
+  gorevli [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#2e75b6"><font color="white"><b>gorevli</b></font></td></tr>
+   <tr><td align="left"><b>PK</b> tc_kimlik_no : TEXT</td></tr>
+   <tr><td align="left">tip : TEXT (GONULLU / SAGLIK)</td></tr>
+   <tr><td align="left">ad : TEXT</td></tr>
+   <tr><td align="left">soyad : TEXT</td></tr>
+   <tr><td align="left">yas : INTEGER</td></tr>
+   <tr><td align="left">telefon : TEXT</td></tr>
+   <tr><td align="left">gorev_alani : TEXT</td></tr>
+   <tr><td align="left">calistigi_saat : INTEGER</td></tr>
+   <tr><td align="left">unvan : TEXT</td></tr>
+   <tr><td align="left">nobette : INTEGER</td></tr>
+   <tr><td align="left" port="fk"><b>FK</b> alan_id : INTEGER</td></tr></table>>];
+
+  stok [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#2e75b6"><font color="white"><b>stok</b></font></td></tr>
+   <tr><td align="left"><b>PK</b> id : INTEGER</td></tr>
+   <tr><td align="left" port="fk"><b>FK</b> alan_id : INTEGER</td></tr>
+   <tr><td align="left">kategori : TEXT (GIDA / SAGLIK / BARINMA)</td></tr>
+   <tr><td align="left">ad : TEXT</td></tr>
+   <tr><td align="left">birim : TEXT</td></tr>
+   <tr><td align="left">miktar : REAL</td></tr>
+   <tr><td align="left">kisi_basi_gunluk : REAL</td></tr>
+   <tr><td align="left">son_kullanma_tarihi : TEXT</td></tr>
+   <tr><td align="left">kullanim_orani : REAL</td></tr>
+   <tr><td align="left">receteli : INTEGER</td></tr>
+   <tr><td align="left">kisi_kapasitesi : INTEGER</td></tr></table>>];
+
+  olay [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#2e75b6"><font color="white"><b>olay_kaydi</b></font></td></tr>
+   <tr><td align="left"><b>PK</b> id : INTEGER</td></tr>
+   <tr><td align="left">zaman : TEXT</td></tr>
+   <tr><td align="left" port="fk"><b>FK</b> alan_id : INTEGER (NULL olabilir)</td></tr>
+   <tr><td align="left">tur : TEXT</td></tr>
+   <tr><td align="left">mesaj : TEXT</td></tr></table>>];
+
+  kayip [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="5">
+   <tr><td bgcolor="#7f7f7f"><font color="white"><b>kayip_ilani</b></font></td></tr>
+   <tr><td align="left"><b>PK</b> id : INTEGER</td></tr>
+   <tr><td align="left">aranan_ad_soyad : TEXT</td></tr>
+   <tr><td align="left">aranan_tc : TEXT</td></tr>
+   <tr><td align="left">ilan_veren_ad_soyad : TEXT</td></tr>
+   <tr><td align="left">ilan_veren_telefon : TEXT</td></tr>
+   <tr><td align="left">ilan_zamani : TEXT</td></tr>
+   <tr><td align="left">bulundu : INTEGER</td></tr>
+   <tr><td align="left">bulundugu_alan : TEXT</td></tr>
+   <tr><td align="left">bulunan_tc : TEXT</td></tr></table>>];
+
+  alan:id -> afetzede:fk [label="barındırır  (1 : N)"];
+  alan:id -> gorevli:fk [label="görevlendirir  (1 : N)"];
+  alan:id -> stok:fk [label="depolar  (1 : N)"];
+  alan:id -> olay:fk [label="üretir  (1 : N)"];
+  kayip -> afetzede [style=dashed, label="ad / TC ile eşleşir"];
+}

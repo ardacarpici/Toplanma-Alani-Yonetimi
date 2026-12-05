@@ -1,0 +1,48 @@
+digraph Siniflar {
+  graph [rankdir=BT, fontname="DejaVu Sans", nodesep=0.35, ranksep=0.7, bgcolor="white", label="Sınıf Hiyerarşisi", labelloc=t, fontsize=18];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=10];
+  edge [arrowhead=empty, color="#333333"];
+
+  Kisi [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#1f4e79"><font color="white"><b><i>Kisi</i></b> «abstract»</font></td></tr>
+   <tr><td align="left">- tcKimlikNo, ad, soyad, yas, telefon</td></tr>
+   <tr><td align="left"><i>+ getRol() : String</i><br align="left"/>+ getAdSoyad() : String<br align="left"/></td></tr></table>>];
+  Afetzede [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#2e75b6"><font color="white"><b>Afetzede</b></font></td></tr>
+   <tr><td align="left">- durum : OncelikDurumu<br align="left"/>- kayitZamani<br align="left"/></td></tr>
+   <tr><td align="left">+ oncelikPuani() : int</td></tr></table>>];
+  Gonullu [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#2e75b6"><font color="white"><b>Gonullu</b></font></td></tr>
+   <tr><td align="left">- gorevAlani : GorevAlani<br align="left"/>- calistigiSaat<br align="left"/></td></tr>
+   <tr><td align="left">+ dinlenmeliMi() : boolean</td></tr></table>>];
+  Saglik [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#2e75b6"><font color="white"><b>SaglikPersoneli</b></font></td></tr>
+   <tr><td align="left">- unvan : Unvan<br align="left"/>- nobette<br align="left"/></td></tr>
+   <tr><td align="left">+ yaraliyaMudahaleEdebilirMi()</td></tr></table>>];
+
+  Stok [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#385723"><font color="white"><b><i>Stok</i></b> «abstract»</font></td></tr>
+   <tr><td align="left">- id, ad, birim, miktar</td></tr>
+   <tr><td align="left"><i>+ saatlikTuketim(kisi) : double</i><br align="left"/><i>+ getKategori() : String</i><br align="left"/>+ dagit(), otomatikTuket(), kritikMi()<br align="left"/></td></tr></table>>];
+  Gida [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#548235"><font color="white"><b>GidaStok</b></font></td></tr>
+   <tr><td align="left">- kisiBasiGunluk<br align="left"/>- sonKullanmaTarihi<br align="left"/></td></tr>
+   <tr><td align="left">+ sktYaklastiMi()</td></tr></table>>];
+  SStok [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#548235"><font color="white"><b>SaglikStok</b></font></td></tr>
+   <tr><td align="left">- gunlukKullanimOrani<br align="left"/>- receteli<br align="left"/></td></tr></table>>];
+  Barinma [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#548235"><font color="white"><b>BarinmaStok</b></font></td></tr>
+   <tr><td align="left">- kisiKapasitesi</td></tr>
+   <tr><td align="left">+ kritikMi() «override»</td></tr></table>>];
+
+  Alan [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
+   <tr><td bgcolor="#7f6000"><font color="white"><b>ToplanmaAlani</b></font></td></tr>
+   <tr><td align="left">- ad, ilce, kapasite, enlem, boylam<br align="left"/>- afetzedeler : List&lt;Afetzede&gt;<br align="left"/>- gorevliler : List&lt;Kisi&gt;<br align="left"/>- stoklar : List&lt;Stok&gt;<br align="left"/></td></tr>
+   <tr><td align="left">+ afetzedeKabulEt(), oncelikSirasinaGore()<br align="left"/>+ yonlendirmeGerekliMi(), kritikStoklar()<br align="left"/>+ mesafeKm(diger) : double<br align="left"/></td></tr></table>>];
+
+  Afetzede -> Kisi; Gonullu -> Kisi; Saglik -> Kisi;
+  Gida -> Stok; SStok -> Stok; Barinma -> Stok;
+  Alan -> Kisi [arrowhead=odiamond, dir=back, arrowtail=diamond, style=solid, label=" 1..N", fontsize=9, constraint=false];
+  Alan -> Stok [arrowhead=none, dir=back, arrowtail=diamond, label=" 1..N", fontsize=9, constraint=false];
+}
