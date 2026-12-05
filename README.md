@@ -105,7 +105,7 @@ Java 17 · Swing (Nimbus teması) · SQLite (sqlite-jdbc) · JUnit 5 · Maven ·
 
 Bu projede ders değerlendirme kriterlerinde belirtildiği şekilde üretken yapay zekâ araçlarından yararlanılmıştır:
 
-- **Claude (Anthropic):** Proje fikrinin seçilmesi, sınıf hiyerarşisi ve veritabanı tasarımı, kodun yazımı, birim testleri ve hata ayıklama.
+- **Claude (Anthropic):** Sınıf hiyerarşisi ve veritabanı tasarımı, kodun yazımı, birim testleri ve hata ayıklama.
 - **Claude ile kod incelemesi:** Proje, ders yönergesine göre gözden geçirildi. Mevcut testlerin yakalamadığı mantık hataları (isim benzerliğinin kayıp ilanını kapatması, miktar alanına "NaN" yazılabilmesi, taşımada öncelik kuralının atlanması, gönüllü uyarısının her akşam tekrar etmesi) bulundu, düzeltildi ve her biri için birim testi eklendi.
 
 ## Lisans
