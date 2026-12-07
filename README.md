@@ -23,8 +23,8 @@ Deprem sonrası kurulan toplanma alanlarını tek ekrandan yönetmek için geli�
 
 ### IntelliJ IDEA ile
 
-1. ZIP dosyasını bir klasöre çıkarın.
-2. IntelliJ IDEA → **File → Open** → `ToplanmaAlaniYonetimi` klasörünü (içinde `pom.xml` olan) seçin → **Trust Project**.
+1. ZIP dosyasını bir klasöre çıkarın. GitHub'dan indiriyorsanız ZIP'i sayfadaki yeşil **Code** düğmesi → **Download ZIP** ile alın.
+2. IntelliJ IDEA → **File → Open** → içinde `pom.xml` bulunan proje klasörünü seçin → **Trust Project**. Bu klasörün adı teslim ZIP'inde `ToplanmaAlaniYonetimi`, GitHub'dan indirilen ZIP'te ise `-main` ile biten addır. Bir üst klasörü seçerseniz IntelliJ projeyi tanımaz.
 3. Sağ altta Maven bağımlılıkları indirilir (SQLite sürücüsü ve JUnit), internet bağlantısı gerekir. İlk açılışta bir dakika sürebilir.
 4. **File → Project Structure → Project → SDK** kısmında **17 veya üzeri** bir JDK seçili olmalı. Yoksa aynı menüden *Download JDK* ile indirin.
 5. `src/main/java/tr/edu/dogus/toplanma/Uygulama.java` dosyasını açın, `main` metodunun yanındaki yeşil ▶ düğmesine basın.
@@ -33,7 +33,7 @@ Deprem sonrası kurulan toplanma alanlarını tek ekrandan yönetmek için geli�
 
 ### Hazır jar dosyası ile (IntelliJ olmadan)
 
-Bilgisayarda Java 17+ kuruluysa `ToplanmaAlaniYonetimi.jar` dosyasına çift tıklayın veya terminalde:
+`ToplanmaAlaniYonetimi.jar` dosyası teslim ZIP'inde proje klasörünün yanında, GitHub'da ise [Releases](https://github.com/ardacarpici/Toplanma-Alani-Yonetimi/releases) bölümünde (v1.0) bulunur. Bilgisayarda Java 17+ kuruluysa dosyaya çift tıklayın veya dosyanın bulunduğu klasörde terminalde:
 
 ```
 java -jar ToplanmaAlaniYonetimi.jar
