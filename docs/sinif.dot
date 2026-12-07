@@ -10,7 +10,7 @@ digraph Siniflar {
   Afetzede [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
    <tr><td bgcolor="#2e75b6"><font color="white"><b>Afetzede</b></font></td></tr>
    <tr><td align="left">- durum : OncelikDurumu<br align="left"/>- kayitZamani<br align="left"/></td></tr>
-   <tr><td align="left">+ oncelikPuani() : int</td></tr></table>>];
+   <tr><td align="left">+ oncelikPuani() : int<br align="left"/>+ oncelikliMi() : boolean<br align="left"/></td></tr></table>>];
   Gonullu [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
    <tr><td bgcolor="#2e75b6"><font color="white"><b>Gonullu</b></font></td></tr>
    <tr><td align="left">- gorevAlani : GorevAlani<br align="left"/>- calistigiSaat<br align="left"/></td></tr>
@@ -23,11 +23,11 @@ digraph Siniflar {
   Stok [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
    <tr><td bgcolor="#385723"><font color="white"><b><i>Stok</i></b> «abstract»</font></td></tr>
    <tr><td align="left">- id, ad, birim, miktar</td></tr>
-   <tr><td align="left"><i>+ saatlikTuketim(kisi) : double</i><br align="left"/><i>+ getKategori() : String</i><br align="left"/>+ dagit(), otomatikTuket(), kritikMi()<br align="left"/></td></tr></table>>];
+   <tr><td align="left"><i>+ saatlikTuketim(kisi) : double</i><br align="left"/><i>+ getKategori() : String</i><br align="left"/>+ dagit(), otomatikTuket(), kritikMi()<br align="left"/># tamaminiDus() : double<br align="left"/></td></tr></table>>];
   Gida [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
    <tr><td bgcolor="#548235"><font color="white"><b>GidaStok</b></font></td></tr>
    <tr><td align="left">- kisiBasiGunluk<br align="left"/>- sonKullanmaTarihi<br align="left"/></td></tr>
-   <tr><td align="left">+ sktYaklastiMi()</td></tr></table>>];
+   <tr><td align="left">+ sktYaklastiMi(), sktGectiMi()<br align="left"/>+ sktGectiyseCek(), partiEkle()<br align="left"/></td></tr></table>>];
   SStok [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4">
    <tr><td bgcolor="#548235"><font color="white"><b>SaglikStok</b></font></td></tr>
    <tr><td align="left">- gunlukKullanimOrani<br align="left"/>- receteli<br align="left"/></td></tr></table>>];
@@ -43,6 +43,6 @@ digraph Siniflar {
 
   Afetzede -> Kisi; Gonullu -> Kisi; Saglik -> Kisi;
   Gida -> Stok; SStok -> Stok; Barinma -> Stok;
-  Alan -> Kisi [arrowhead=odiamond, dir=back, arrowtail=diamond, style=solid, label=" 1..N", fontsize=9, constraint=false];
-  Alan -> Stok [arrowhead=none, dir=back, arrowtail=diamond, label=" 1..N", fontsize=9, constraint=false];
+  Alan -> Kisi [arrowhead=odiamond, dir=back, arrowtail=diamond, style=solid, label=" 0..N", fontsize=9, constraint=false];
+  Alan -> Stok [arrowhead=none, dir=back, arrowtail=diamond, label=" 0..N", fontsize=9, constraint=false];
 }
